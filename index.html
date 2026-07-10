@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vali Tevede — Full-Stack Developer</title>
+<meta name="description" content="Final-year CS student and full-stack developer. I build real web products that ship to production. Node.js, React, PostgreSQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0b0f;
+    --bg-elev: #12141b;
+    --bg-card: #14161e;
+    --border: #23262f;
+    --border-hover: #33bd94;
+    --text: #e8eaed;
+    --text-dim: #9aa0aa;
+    --text-faint: #5c626d;
+    --accent: #33bd94;
+    --accent-dim: #1f7a60;
+    --accent-glow: rgba(51, 189, 148, 0.14);
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--accent); color: #04120c; }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- ambient glow ---------- */
+  .glow {
+    position: fixed;
+    top: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 700px;
+    background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(10, 11, 15, 0.7);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 62px;
+  }
+  .brand {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .brand span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  /* ---------- hero ---------- */
+  header {
+    position: relative;
+    z-index: 1;
+    padding: 120px 0 90px;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--accent);
+    border: 1px solid var(--accent-dim);
+    background: var(--accent-glow);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+  }
+  .status .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(38px, 7vw, 68px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  h1 .accent { color: var(--accent); }
+  .lead {
+    font-size: clamp(17px, 2.4vw, 20px);
+    color: var(--text-dim);
+    max-width: 620px;
+    margin-bottom: 40px;
+  }
+  .lead strong { color: var(--text); font-weight: 600; }
+
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 14.5px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--accent); color: #04120c; }
+  .btn-primary:hover { background: #45d3a8; transform: translateY(-2px); }
+  .btn-ghost { border-color: var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--text-dim); background: var(--bg-elev); transform: translateY(-2px); }
+
+  /* ---------- sections ---------- */
+  section { position: relative; z-index: 1; padding: 70px 0; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(26px, 4vw, 34px);
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+  }
+
+  /* ---------- projects ---------- */
+  .projects { display: flex; flex-direction: column; gap: 20px; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+
+  .card.featured {
+    background: linear-gradient(160deg, #14181e 0%, #101319 100%);
+    border-color: var(--accent-dim);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: -0.01em;
+  }
+  .card.featured .card-title { font-size: 24px; }
+  .badge-live {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--accent-dim);
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge-live .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .card p { color: var(--text-dim); font-size: 15px; margin-bottom: 18px; }
+  .card .detail { color: var(--text-faint); font-size: 14px; margin-bottom: 18px; }
+
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 6px;
+  }
+  .card-links { display: flex; gap: 18px; }
+  .card-links a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: gap 0.2s;
+  }
+  .card-links a:hover { gap: 9px; }
+
+  /* ---------- stack section ---------- */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+  }
+  .stack-group h3 {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-faint);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+  }
+  .stack-group .items { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* ---------- about ---------- */
+  .about-text {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 660px;
+  }
+  .about-text strong { color: var(--text); font-weight: 600; }
+  .about-text + .about-text { margin-top: 18px; }
+
+  /* ---------- contact ---------- */
+  .contact-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 48px 40px;
+    text-align: center;
+  }
+  .contact-box h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(24px, 4vw, 32px);
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .contact-box p { color: var(--text-dim); margin-bottom: 28px; }
+  .contact-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* ---------- footer ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    text-align: center;
+  }
+  footer p { color: var(--text-faint); font-size: 13px; font-family: var(--mono); }
+
+  /* ---------- reveal animation ---------- */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="brand">vali<span>.dev</span></a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="status"><span class="dot"></span>Open to junior roles &amp; freelance work</div>
+    <h1>I build web products that <span class="accent">ship to production.</span></h1>
+    <p class="lead">Final-year Computer Science student and full-stack developer. I take a real business problem and turn it into working software — <strong>database, backend, frontend, deployment.</strong></p>
+    <div class="cta-row">
+      <a href="#work" class="btn btn-primary">View my work →</a>
+      <a href="https://github.com/valitevede" class="btn btn-ghost">GitHub</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow reveal">// selected work</div>
+    <h2 class="section-title reveal">Things I've built</h2>
+    <div class="projects">
+
+      <div class="card featured reveal">
+        <div class="card-top">
+          <div class="card-title">Savoy F&amp;B Platform</div>
+          <span class="badge-live"><span class="dot"></span>LIVE</span>
+        </div>
+        <p>Bar inventory management platform for a hotel in Mamaia. Replaced an entirely paper-based process with a digital system that staff use daily. Built and deployed end-to-end — from database schema to a secured production server.</p>
+        <div class="detail">Designed the Prisma schema, built the REST API, developed the React frontend, and configured the server myself (Nginx reverse proxy, SSL).</div>
+        <div class="stack">
+          <span class="chip">Node.js</span>
+          <span class="chip">Express</span>
+          <span class="chip">React</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">Prisma</span>
+          <span class="chip">Nginx</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top">
+          <div class="card-title">TrueFrame</div>
+        </div>
+        <p>Full-stack AI marketing agent for the Romanian market. Handles content strategy and generation through integrated AI APIs. Built solo and demoed at a hackathon, including branding and pitch.</p>
+        <div class="stack">
+          <span class="chip">Next.js</span>
+          <span class="chip">React</span>
+          <span class="chip">AI APIs</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top">
+          <div class="card-title">Medix</div>
+        </div>
+        <p>Medical appointment booking platform, built and deployed as a portfolio project.</p>
+        <div class="stack">
+          <span class="chip">JavaScript</span>
+          <span class="chip">HTML/CSS</span>
+          <span class="chip">Web</span>
+        </div>
+        <div class="card-links">
+          <a href="https://valitevede.github.io/medix">Live demo →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="eyebrow reveal">// toolkit</div>
+    <h2 class="section-title reveal">Tech stack</h2>
+    <div class="stack-grid">
+      <div class="stack-group reveal">
+        <h3>Languages</h3>
+        <div class="items">
+          <span class="chip">JavaScript</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">Java</span>
+          <span class="chip">Python</span>
+          <span class="chip">SQL</span>
+        </div>
+      </div>
+      <div class="stack-group reveal">
+        <h3>Frontend</h3>
+        <div class="items">
+          <span class="chip">React</span>
+          <span class="chip">Next.js</span>
+          <span class="chip">HTML/CSS</span>
+          <span class="chip">SCSS</span>
+        </div>
+      </div>
+      <div class="stack-group reveal">
+        <h3>Backend</h3>
+        <div class="items">
+          <span class="chip">Node.js</span>
+          <span class="chip">Express</span>
+          <span class="chip">REST APIs</span>
+        </div>
+      </div>
+      <div class="stack-group reveal">
+        <h3>Database</h3>
+        <div class="items">
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">Prisma</span>
+        </div>
+      </div>
+      <div class="stack-group reveal">
+        <h3>DevOps &amp; Tools</h3>
+        <div class="items">
+          <span class="chip">Git</span>
+          <span class="chip">Nginx</span>
+          <span class="chip">SSL</span>
+          <span class="chip">Linux (Hetzner)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow reveal">// who i am</div>
+    <h2 class="section-title reveal">About</h2>
+    <p class="about-text reveal">I'm a final-year Computer Science student at <strong>Ovidius University, Constanța</strong>, and a full-stack developer who cares about one thing above all: <strong>shipping software that people actually use.</strong></p>
+    <p class="about-text reveal">Most student projects stop at localhost. Mine don't — the Savoy platform runs in production and replaced a real paper process. I move fast using modern tools, I learn quickly, and I can explain every technical decision behind what I build.</p>
+    <p class="about-text reveal">Right now I'm open to entry-level and junior developer roles (remote or Constanța / Bucharest) and freelance projects. If you have a real problem that needs turning into working software, let's talk.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <h2>Let's build something.</h2>
+      <p>Open to job opportunities and freelance work. I usually reply within a day.</p>
+      <div class="contact-links">
+        <a href="mailto:vvalipn@gmail.com" class="btn btn-primary">Email me</a>
+        <a href="https://www.linkedin.com/in/tarabasanu-valeriu-93b07a387/" class="btn btn-ghost">LinkedIn</a>
+        <a href="https://github.com/valitevede" class="btn btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Built by Vali Tevede · 2026</p>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el); });
+</script>
+</body>
+</html>
